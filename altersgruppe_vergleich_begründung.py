@@ -172,3 +172,40 @@ def zeige_hinweis_nachladen(optionen):
         print("Das GA gilt dagegen das ganze Jahr ohne Nachladen.")
 
 # --------- US 7 Begründung der Empfehlung ------
+
+GRENZE_FAST_GLEICH = 50
+
+# GA hinterlegen (Tarif T654): gratis, maximal 30 Tage pro Abojahr
+# Gutschrift = Jahrespreis x hinterlegte Tage / 365
+GA_HINTERLEGUNG_TAGE = 30
+TAGE_PRO_JAHR = 365
+
+
+# US7: erklaert, wie eindeutig die Empfehlung ist
+
+def zeige_begründung(optionen):
+    beste_kosten, beste_name, beste_pakete = optionen[0]
+    zweite_kosten, zweite_name, zweite_pakete = optionen[1]
+    differenz = zweite_kosten - beste_kosten
+
+    print("\nBegründung der Empfehlung")
+    print(f"Beste Option:      {beste_name} (CHF {beste_kosten:.2f})")
+    print(f"Zweitbeste Option: {zweite_name} (CHF {zweite_kosten:.2f})")
+    print(f"Differenz:         CHF {differenz:.2f} pro Jahr")
+
+    if differenz < GRENZE_FAST_GLEICH:
+        print("Hinweis: Die beiden Optionen sind fast gleich teuer.")
+
+    for kosten, name, pakete in optionen:
+        if name == "GA" and name != beste_name:
+            mehrkosten = kosten - beste_kosten
+            gutschrift = kosten * GA_HINTERLEGUNG_TAGE / TAGE_PRO_JAHR
+
+            # lohnt sich, wenn die Gutschrift die Mehrkosten deckt
+            if mehrkosten <= gutschrift:
+                ga_mit_hinterlegung = kosten - gutschrift
+                print(f"Hinweis: Das GA ist CHF {mehrkosten:.2f} teurer.")
+                print(f"Wenn Sie es {GA_HINTERLEGUNG_TAGE} Tage "
+                      f"hinterlegen, erhalten Sie CHF {gutschrift:.2f} "
+                      "zurueck.")
+                print(f"Dann kostet das GA nur CHF {ga_mit_hinterlegung:.2f}.")
