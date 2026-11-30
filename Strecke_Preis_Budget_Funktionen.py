@@ -42,13 +42,6 @@ def Auswahl_eingeben(Frage, Optionen):
             print("Bitte eine gültige Auswahl eingeben:", Optionen)
 
 
-def Normalpreis_berechnen(Preis, Halbtax):
-    if Halbtax == "ja":
-        return Preis * 2
-    else:
-        return Preis
-
-
 def Anzahl_Fahrten_berechnen(Haeufigkeit, Zeitraum, Monate):
     if Zeitraum == "w":
         return Haeufigkeit * (52 / 12) * Monate
@@ -87,19 +80,10 @@ def Strecke_erfassen():
         ["1", "3", "6", "9", "12"]
     ))
 
-    # US3: Ticketpreis
-    Preis = Betrag_eingeben(
-        "Preis pro Hin- und Rückfahrt in CHF: "
+        # US3: Ticketpreis (Normalpreis ohne Halbtax oder anderes Abo)
+    Normalpreis = Betrag_eingeben(
+        "Normalpreis pro Hin- und Rückfahrt in CHF (ohne Halbtax/Abo): "
     )
-
-    # US3: Halbtax
-    Halbtax = Auswahl_eingeben(
-        "Ist das bereits ein Halbtax-Preis? (ja/nein): ",
-        ["ja", "nein"]
-    )
-
-    # Berechnungen
-    Normalpreis = Normalpreis_berechnen(Preis, Halbtax)
 
     Anzahl_Fahrten = Anzahl_Fahrten_berechnen(
         Haeufigkeit, Zeitraum, Monate
@@ -159,52 +143,3 @@ def Gesamtkosten_berechnen(Strecken, Reisebudget):
     Gesamtkosten = Gesamtkosten + Reisebudget
 
     return Gesamtkosten
-
-
-# ------------------------------------------
-# Hauptprogramm
-# ------------------------------------------
-
-def Hauptprogramm():
-
-    Strecken = []
-    Weitere_Strecke = "ja"
-
-    while Weitere_Strecke == "ja":
-
-        Strecke = Strecke_erfassen()
-        Strecken.append(Strecke)
-
-        print("\nRoute", len(Strecken))
-        print("Von:", Strecke[0])
-        print("Nach:", Strecke[1])
-        print("Hin- und Rückfahrten:", Strecke[2])
-        print("Normalpreis: CHF", round(Strecke[5], 2))
-
-        # US1: Weitere Strecke hinzufügen
-        Weitere_Strecke = Auswahl_eingeben(
-            "\nWeitere Strecke hinzufügen? (ja/nein): ",
-            ["ja", "nein"]
-        )
-
-    # US4: Zusätzliches Reisebudget
-    Reisebudget = Betrag_eingeben(
-        "\nZusätzliches Jahresbudget in CHF (Enter = 0): ",
-        Leer_erlaubt=True
-    )
-
-    # Strecken anzeigen
-    Strecken_anzeigen(Strecken)
-
-    # Gesamtkosten berechnen
-    Gesamtkosten = Gesamtkosten_berechnen(
-        Strecken, Reisebudget
-    )
-
-    print("\nZusätzliches Reisebudget: CHF", round(Reisebudget, 2))
-    print("Gesamtkosten pro Jahr: CHF", round(Gesamtkosten, 2))
-
-
-# Programm starten
-if __name__ == "__main__":
-    Hauptprogramm()
