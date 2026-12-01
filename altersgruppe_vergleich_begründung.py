@@ -84,16 +84,21 @@ def bestimme_altersgruppe(alter):
         return "Kind"
     elif alter <= ALTER_JUGEND_BIS:
         return "Jugend"
+    elif alter == ALTER_GA_25:
+        return "25 Jahre"
     elif alter <= ALTER_ERWACHSENE_BIS:
         return "Erwachsene"
     else:
         return "Senior"
 
-# US2: fragt Alter und Halbtax ab und gibt das Profil zurueck
+# US2: Errechnet Alter und Halbtax ab und gibt das Profil zurück
+
 def erfasse_profil():
-    alter = frage_alter()
+    geburtsdatum = frage_geburtsdatum()
+    alter = berechne_alter(geburtsdatum, date.today())
     gruppe = bestimme_altersgruppe(alter)
     hat_halbtax = frage_halbtax()
+    klasse = frage_klasse()
 
     # wer schon ein Halbtax hat, muss es nicht nochmals bezahlen
     if hat_halbtax:
@@ -104,16 +109,18 @@ def erfasse_profil():
     preise = {
         "halbtax": halbtax_preis,
         "plus": PREISE[gruppe]["plus"],
-        "ga": PREISE[gruppe]["ga"],
+        "ga": PREISE[gruppe]["ga"][klasse],
     }
 
-    print(f"\nAltersgruppe: {gruppe}")
+    print(f"\nAlter: {alter} Jahre")
+    print(f"Altersgruppe: {gruppe}, {klasse}. Klasse")
     if alter <= ALTER_GRATIS_BIS:
         print("Hinweis: Kinder unter 6 Jahren reisen in Begleitung gratis.")
     print(f"Preise (Stand {PREISSTAND}): Halbtax CHF {halbtax_preis}, "
           f"GA CHF {preise['ga']}")
 
-    profil = {"alter": alter, "gruppe": gruppe, "preise": preise}
+    profil = {"alter": alter, "gruppe": gruppe, "klasse": klasse,
+              "preise": preise}
     return profil
 
 # ---------- US6: Vergleich günstigste Option ---------- 
