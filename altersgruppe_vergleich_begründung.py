@@ -1,9 +1,7 @@
 # US2, US6, US7 - Altersgruppe + Klasse, Vergleich guenstigste Option,
 # Begründung
-
 from preise import PREISE, PREISSTAND, HALBTAX_FAKTOR  
 from datetime import date
-
 # ---------- US2: Altersgruppe eingeben ---------- 
 
 # Altersgrenzen (bis und mit diesem Alter)
@@ -18,7 +16,7 @@ ALTER_MAX = 120
 
 def frage_geburtsdatum():
     while True:
-        eingabe = input("Bitte Geburtsdatum eingeben:(TT.MM.JJJJ): ").strip()
+        eingabe = input("Bitte Geburtsdatum eingeben (TT.MM.JJJJ): ".).strip()
         teile = eingabe.split(".")
 
         if len(teile) != 3:
@@ -43,6 +41,7 @@ def frage_geburtsdatum():
         else:
             return geburtsdatum
 
+
 # berechnet das Alter an einem bestimmten Tag 
 def berechne_alter(geburtsdatum, heute):
     alter = heute.year - geburtsdatum.year
@@ -54,6 +53,7 @@ def berechne_alter(geburtsdatum, heute):
         alter = alter - 1
 
     return alter
+
 
 # fragt nach der Klasse, gibt 1 oder 2 zurueck
 def frage_klasse():
@@ -91,6 +91,7 @@ def bestimme_altersgruppe(alter):
     else:
         return "Senior"
 
+
 # US2: Errechnet Alter und Halbtax ab und gibt das Profil zurück
 
 def erfasse_profil():
@@ -122,6 +123,7 @@ def erfasse_profil():
     profil = {"alter": alter, "gruppe": gruppe, "klasse": klasse,
               "preise": preise}
     return profil
+
 
 # ---------- US6: Vergleich günstigste Option ---------- 
 
@@ -174,6 +176,7 @@ def berechne_optionen(fahrtkosten, preise):
     optionen.sort()
     return optionen
 
+
 # US6: zeigt alle Optionen als Ranking und markiert die günstigste
 def zeige_vergleich(optionen, fahrtkosten):
     beste_kosten = round(optionen[0][0], 2)
@@ -212,6 +215,7 @@ def zeige_hinweis_nachladen(optionen):
               "Paket kaufen.")
         print("Das GA gilt dagegen das ganze Jahr ohne Nachladen.")
 
+
 # --------- US 7 Begründung der Empfehlung ------
 
 GRENZE_FAST_GLEICH = 50
@@ -249,3 +253,4 @@ def zeige_begründung(optionen):
                       f"hinterlegen, erhalten Sie CHF {gutschrift:.2f} "
                       "zurueck.")
                 print(f"Dann kostet das GA nur CHF {ga_mit_hinterlegung:.2f}.")
+                
