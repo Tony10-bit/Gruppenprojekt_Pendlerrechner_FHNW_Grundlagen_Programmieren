@@ -16,7 +16,7 @@ ALTER_MAX = 120
 
 def frage_geburtsdatum():
     while True:
-        eingabe = input("Bitte Geburtsdatum eingeben (TT.MM.JJJJ): ".).strip()
+        eingabe = input("Bitte Geburtsdatum eingeben (TT.MM.JJJJ): ").strip()
         teile = eingabe.split(".")
 
         if len(teile) != 3 or len(teile[2]) != 4:
