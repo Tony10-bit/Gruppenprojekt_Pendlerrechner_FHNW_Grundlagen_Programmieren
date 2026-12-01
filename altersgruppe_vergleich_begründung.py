@@ -1,4 +1,5 @@
-# US2, US6, US7 - Altersgruppe + Klasse, Vergleich günstigste Option, Begründung
+# US2, US6, US7 - Altersgruppe + Klasse, Vergleich guenstigste Option,
+# Begründung
 
 from preise import PREISE, PREISSTAND, HALBTAX_FAKTOR  
 from datetime import date
@@ -55,7 +56,6 @@ def berechne_alter(geburtsdatum, heute):
     return alter
 
 # fragt nach der Klasse, gibt 1 oder 2 zurueck
-
 def frage_klasse():
     while True:
         antwort = input("In welcher Klasse reisen Sie? (1/2): ").strip()
