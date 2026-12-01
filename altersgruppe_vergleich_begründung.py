@@ -237,8 +237,26 @@ def zeige_begründung(optionen):
     print(f"Zweitbeste Option: {zweite_name} (CHF {zweite_kosten:.2f})")
     print(f"Differenz:         CHF {differenz:.2f} pro Jahr")
 
+    if round(differenz, 2) == 0:
+        print(f"{beste_name} und {zweite_name} kosten gleich viel.")
+    else:
+        print(f"{beste_name} ist CHF {differenz:.2f} pro Jahr günstiger "
+              f"als {zweite_name}.")
+
+    # bei kleinem Unterschied: Tipp, welche Option flexibler ist
     if differenz < GRENZE_FAST_GLEICH:
-        print("Hinweis: Die beiden Optionen sind fast gleich teuer.")
+        print("Der Unterschied ist klein. Tipp:")
+    if beste_name == "GA" or zweite_name == "GA":
+            print("Mit dem GA fahren Sie unbegrenzt. Wenn Sie öfter fahren "
+                  "als geplant, lohnt sich das GA.")
+    elif "PLUS" in beste_name or "PLUS" in zweite_name:
+            print("Bei Halbtax PLUS bezahlen Sie das Guthaben im Voraus. "
+                  "Fahren Sie weniger als geplant, verfällt der Bonus.")
+            print("Das kleinere Paket oder Halbtax allein ist darum "
+                  "flexibler.")
+        else:
+            print("Wenn Sie öfter fahren als geplant, lohnt sich das "
+                  "Halbtax.")
 
     for kosten, name, pakete in optionen:
         if name == "GA" and name != beste_name:
