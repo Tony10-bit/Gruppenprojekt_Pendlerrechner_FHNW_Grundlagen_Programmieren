@@ -127,7 +127,7 @@ def erfasse_profil():
 
 # Kosten mit Halbtax PLUS, gerechnet mit ganzen Paketen:
 # ist das Guthaben aufgebraucht, muss man selbst ein neues Paket kaufen
-# nicht gebrauchtes eigenes Geld kommt zurück, der Bonus verfàllt
+# nicht gebrauchtes eigenes Geld kommt zurück, der Bonus verfällt
 # gibt (kosten, anzahl_pakete) zurueck
 def kosten_halbtax_plus(fahrtkosten, halbtax_preis, paket_preis, guthaben):
     noch_zu_bezahlen = fahrtkosten * HALBTAX_FAKTOR
@@ -173,10 +173,6 @@ def berechne_optionen(fahrtkosten, preise):
     # Tupel werden nach dem ersten Wert sortiert, also nach den Kosten
     optionen.sort()
     return optionen
-
-
-    while noch_zu_bezahlen > 0:
-        anzahl_pakete = anzahl_pakete + 1
 
 # US6: zeigt alle Optionen als Ranking und markiert die günstigste
 def zeige_vergleich(optionen, fahrtkosten):
@@ -224,7 +220,6 @@ GRENZE_FAST_GLEICH = 50
 # Gutschrift = Jahrespreis x hinterlegte Tage / 365
 GA_HINTERLEGUNG_TAGE = 30
 TAGE_PRO_JAHR = 365
-
 
 # US7: erklaert, wie eindeutig die Empfehlung ist
 
