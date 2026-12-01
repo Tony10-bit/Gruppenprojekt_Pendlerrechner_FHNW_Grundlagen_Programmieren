@@ -37,7 +37,7 @@ def frage_geburtsdatum():
         if geburtsdatum > date.today():
             print("Das Geburtsdatum darf nicht in der Zukunft liegen.")
         elif alter > ALTER_MAX:
-            print(f"Das Alter darf hoechstens {ALTER_MAX} Jahre sein.")
+            print(f"Das Alter darf höchstens {ALTER_MAX} Jahre sein.")
         else:
             return geburtsdatum
 
