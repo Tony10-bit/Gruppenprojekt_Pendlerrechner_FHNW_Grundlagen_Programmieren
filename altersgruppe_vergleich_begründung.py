@@ -117,8 +117,6 @@ def erfasse_profil():
     print(f"Altersgruppe: {gruppe}, {klasse}. Klasse")
     if alter <= ALTER_GRATIS_BIS:
         print("Hinweis: Kinder unter 6 Jahren reisen in Begleitung gratis.")
-    print(f"Preise (Stand {PREISSTAND}): Halbtax CHF {halbtax_preis}, "
-          f"GA CHF {preise['ga']}")
 
     profil = {"alter": alter, "gruppe": gruppe, "klasse": klasse,
               "preise": preise}
@@ -181,7 +179,8 @@ def berechne_optionen(fahrtkosten, preise):
 def zeige_vergleich(optionen, fahrtkosten):
     beste_kosten = round(optionen[0][0], 2)
 
-    print("\nKostenvergleich pro Jahr")
+    print(f"\nKostenvergleich pro Jahr (Preise Stand {PREISSTAND})")
+    print("Die Ersparnis ist im Vergleich zu Einzelbilletten ohne Abo.")
     print("-" * 70)
 
     rang = 1
@@ -195,7 +194,7 @@ def zeige_vergleich(optionen, fahrtkosten):
             text = text + f"  CHF {-ersparnis:.2f} teurer"
 
         if pakete > 1:
-            text = text + f"  ({pakete} Pakete)"
+            text = text + f"  ({pakete} Pakete nötig)" 
 
         if round(kosten, 2) == beste_kosten:
             text = text + "  <- Beste Option"
