@@ -13,21 +13,34 @@ ALTER_GA_25 = 25
 ALTER_ERWACHSENE_BIS = 64
 ALTER_MAX = 120
 
-# fragt das Alter ab, bis eine gültige Zahl eingegeben wird
-def frage_alter():
-    while True:
-        eingabe = input("Wie alt sind Sie? ").strip()
+# fragt das Geburtsdatum ab (TT.MM.JJJJ), bis es gueltig ist
 
-        try:
-            alter = int(eingabe)
-        except ValueError:
-            print("Bitte eine ganze Zahl eingeben.")
+def frage_geburtsdatum():
+    while True:
+        eingabe = input("Geburtsdatum (TT.MM.JJJJ): ").strip()
+        teile = eingabe.split(".")
+
+        if len(teile) != 3:
+            print("Bitte im Format TT.MM.JJJJ eingeben, z.B. 15.03.1998.")
             continue
 
-        if alter < 0 or alter > ALTER_MAX:
-            print(f"Bitte ein Alter zwischen 0 und {ALTER_MAX} eingeben.")
+        try:
+            tag = int(teile[0])
+            monat = int(teile[1])
+            jahr = int(teile[2])
+            geburtsdatum = date(jahr, monat, tag)
+        except ValueError:
+            print("Dieses Datum gibt es nicht. Bitte nochmals eingeben.")
+            continue
+
+        alter = berechne_alter(geburtsdatum, date.today())
+
+        if geburtsdatum > date.today():
+            print("Das Geburtsdatum darf nicht in der Zukunft liegen.")
+        elif alter > ALTER_MAX:
+            print(f"Das Alter darf hoechstens {ALTER_MAX} Jahre sein.")
         else:
-            return alter
+            return geburtsdatum
 
 # fragt, ob man schon ein Halbtax hat (True = ja, False = nein)
 def frage_halbtax():
