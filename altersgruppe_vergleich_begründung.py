@@ -251,8 +251,9 @@ def zeige_begründung(optionen):
                 print(f"Hinweis: Das GA ist CHF {mehrkosten:.2f} teurer.")
                 print(f"Wenn Sie es {GA_HINTERLEGUNG_TAGE} Tage "
                       f"hinterlegen, erhalten Sie CHF {gutschrift:.2f} "
-                      "zurueck.")
-                print(f"Dann kostet das GA nur CHF {ga_mit_hinterlegung:.2f}.")
+                      "zurück.")
+                print(f"Dann kostet das GA nur CHF {ga_mit_hinterlegung:.2f}"
+                      " und ist die günstigste Option.")
 
 
 # --------- US7 Zusatz: Informationen zu den Optionen ------
