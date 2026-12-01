@@ -54,6 +54,17 @@ def berechne_alter(geburtsdatum, heute):
 
     return alter
 
+# fragt nach der Klasse, gibt 1 oder 2 zurueck
+
+def frage_klasse():
+    while True:
+        antwort = input("In welcher Klasse reisen Sie? (1/2): ").strip()
+
+        if antwort == "1" or antwort == "2":
+            return int(antwort)
+        else:
+            print("Bitte 1 oder 2 eingeben.")
+
 # fragt, ob man schon ein Halbtax hat (True = ja, False = nein)
 def frage_halbtax():
     while True:
