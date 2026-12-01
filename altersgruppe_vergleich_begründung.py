@@ -19,7 +19,7 @@ def frage_geburtsdatum():
         eingabe = input("Bitte Geburtsdatum eingeben (TT.MM.JJJJ): ".).strip()
         teile = eingabe.split(".")
 
-        if len(teile) != 3:
+        if len(teile) != 3 or len(teile[2]) != 4:
             print("Bitte im Format TT.MM.JJJJ eingeben, z.B. 15.03.1998.")
             continue
 
