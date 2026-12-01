@@ -253,4 +253,97 @@ def zeige_begründung(optionen):
                       f"hinterlegen, erhalten Sie CHF {gutschrift:.2f} "
                       "zurueck.")
                 print(f"Dann kostet das GA nur CHF {ga_mit_hinterlegung:.2f}.")
-                
+
+
+# --------- US7 Zusatz: Informationen zu den Optionen ------
+
+def info_einzelbillette():
+    print("\nKein Abo (Einzelbillette)")
+    print("Sie kaufen jedes Billett zum vollen Preis.")
+    print("Das lohnt sich, wenn Sie nur selten mit dem ÖV fahren.")
+
+
+def info_halbtax(preise):
+    print("\nHalbtax")
+    if preise["halbtax"] == 0:
+        print("Für Sie fallen keine Kosten für das Halbtax an.")
+    else:
+        print(f"Das Halbtax kostet CHF {preise['halbtax']} pro Jahr.")
+    print("Damit bezahlen Sie für fast alle Billette nur den halben Preis.")
+    print("Es lohnt sich, sobald Sie mehr als das Doppelte des Abopreises")
+    print("für Billette ausgeben würden.")
+
+
+def info_halbtax_plus(preise):
+    print("\nHalbtax PLUS")
+    print("Halbtax PLUS ist ein Guthaben, das Sie im Voraus kaufen.")
+    print("Sie bezahlen weniger, als Sie an Guthaben erhalten.")
+    print("Mit dem Guthaben kaufen Sie Billette zum Halbtax-Preis.")
+    print("Halbtax PLUS gibt es nur zusammen mit einem Halbtax.")
+    print("\nEin Paket ist ein Guthaben, das Sie auf einmal kaufen:")
+    for name, paket in preise["plus"].items():
+        paket_preis, guthaben = paket
+        bonus = guthaben - paket_preis
+        print(f"  {name}: Sie bezahlen CHF {paket_preis} und erhalten "
+              f"CHF {guthaben} (CHF {bonus} Bonus)")
+    print("Ist das Guthaben aufgebraucht, kaufen Sie selbst ein neues Paket.")
+    print("Bleibt Geld übrig, erhalten Sie Ihre eigene Einzahlung zurück,")
+    print("der Bonus verfällt.")
+
+
+def info_ga(preise, gruppe):
+    tag_wert = preise["ga"] / TAGE_PRO_JAHR
+    gutschrift = tag_wert * GA_HINTERLEGUNG_TAGE
+    print("\nGA (Generalabonnement)")
+    print(f"Das GA kostet CHF {preise['ga']} pro Jahr.")
+    print("Damit fahren Sie ein Jahr lang mit Zug, Bus, Tram und den")
+    print("meisten Schiffen in der ganzen Schweiz, ohne Billett.")
+
+    if gruppe == "25 Jahre":
+        print("\nGA für 25-Jährige")
+        print("Dieses GA gibt es nur, solange Sie 25 Jahre alt sind.")
+        print("Nach Ihrem 26. Geburtstag wird es automatisch in ein")
+        print("GA Erwachsene umgewandelt und mit der nächsten Rechnung")
+        print("teurer verrechnet. Wenn Sie das nicht möchten, müssen Sie")
+        print("es rechtzeitig kündigen.")
+    elif gruppe == "Jugend":
+        print("\nGA Jugend")
+        print("Dieses GA gibt es nur bis zum Tag vor Ihrem 25. Geburtstag.")
+        print("Danach wird es automatisch in ein GA für 25-Jährige")
+        print("umgewandelt und mit der nächsten Rechnung teurer verrechnet.")
+
+    print("\nGA hinterlegen")
+    print("Wenn Sie das GA eine Zeit lang nicht brauchen, z.B. in den")
+    print("Ferien, können Sie es hinterlegen. Das ist gratis.")
+    print(f"Pro Abojahr sind höchstens {GA_HINTERLEGUNG_TAGE} Tage möglich.")
+    print("Für jeden hinterlegten Tag erhalten Sie einen Teil des")
+    print("Jahrespreises zurück: GA-Preis x Tage / 365.")
+    print(f"Ein Tag bringt Ihnen CHF {tag_wert:.2f}, "
+          f"{GA_HINTERLEGUNG_TAGE} Tage bringen CHF {gutschrift:.2f}.")
+    print(f"Mit {GA_HINTERLEGUNG_TAGE} Tagen Hinterlegung kostet das GA "
+          f"noch CHF {preise['ga'] - gutschrift:.2f}.")
+
+
+# fragt, zu welcher Option man mehr wissen möchte, bis 0 gewählt wird
+def zeige_infos(preise, gruppe):
+    while True:
+        print("\nMöchten Sie mehr Informationen zu einer Option?")
+        print("1 = GA")
+        print("2 = Halbtax")
+        print("3 = Halbtax PLUS")
+        print("4 = Kein Abo (Einzelbillette)")
+        print("0 = Weiter")
+        auswahl = input("Auswahl: ").strip()
+
+        if auswahl == "1":
+            info_ga(preise, gruppe)
+        elif auswahl == "2":
+            info_halbtax(preise)
+        elif auswahl == "3":
+            info_halbtax_plus(preise)
+        elif auswahl == "4":
+            info_einzelbillette()
+        elif auswahl == "0":
+            break
+        else:
+            print("Bitte 0, 1, 2, 3 oder 4 eingeben.")
