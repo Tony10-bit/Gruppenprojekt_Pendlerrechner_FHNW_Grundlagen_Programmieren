@@ -17,7 +17,7 @@ ALTER_MAX = 120
 
 def frage_geburtsdatum():
     while True:
-        eingabe = input("Geburtsdatum (TT.MM.JJJJ): ").strip()
+        eingabe = input("Bitte Geburtsdatum eingeben:(TT.MM.JJJJ): ").strip()
         teile = eingabe.split(".")
 
         if len(teile) != 3:
@@ -41,6 +41,18 @@ def frage_geburtsdatum():
             print(f"Das Alter darf hoechstens {ALTER_MAX} Jahre sein.")
         else:
             return geburtsdatum
+
+# berechnet das Alter an einem bestimmten Tag 
+def berechne_alter(geburtsdatum, heute):
+    alter = heute.year - geburtsdatum.year
+
+    # Geburtstag ist dieses Jahr noch nicht gewesen -> ein Jahr weniger
+    if heute.month < geburtsdatum.month:
+        alter = alter - 1
+    elif heute.month == geburtsdatum.month and heute.day < geburtsdatum.day:
+        alter = alter - 1
+
+    return alter
 
 # fragt, ob man schon ein Halbtax hat (True = ja, False = nein)
 def frage_halbtax():
