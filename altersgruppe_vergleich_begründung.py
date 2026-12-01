@@ -365,3 +365,4 @@ def zeige_infos(preise, gruppe):
             break
         else:
             print("Bitte 0, 1, 2, 3 oder 4 eingeben.")
+
