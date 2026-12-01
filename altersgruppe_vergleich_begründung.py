@@ -12,7 +12,8 @@ ALTER_GA_25 = 25
 ALTER_ERWACHSENE_BIS = 64
 ALTER_MAX = 120
 
-# fragt das Geburtsdatum ab (TT.MM.JJJJ), bis es gueltig ist
+
+# fragt das Geburtsdatum ab (TT.MM.JJJJ), bis es gültig ist
 
 def frage_geburtsdatum():
     while True:
@@ -42,7 +43,7 @@ def frage_geburtsdatum():
             return geburtsdatum
 
 
-# berechnet das Alter an einem bestimmten Tag 
+# berechnet das Alter an einem bestimmten Tag
 def berechne_alter(geburtsdatum, heute):
     alter = heute.year - geburtsdatum.year
 
@@ -65,6 +66,7 @@ def frage_klasse():
         else:
             print("Bitte 1 oder 2 eingeben.")
 
+
 # fragt, ob man schon ein Halbtax hat (True = ja, False = nein)
 def frage_halbtax():
     while True:
@@ -77,6 +79,7 @@ def frage_halbtax():
             return False
         else:
             print("Bitte ja oder nein eingeben.")
+
 
 # ordnet das Alter einer Altersgruppe zu
 def bestimme_altersgruppe(alter):
@@ -93,7 +96,6 @@ def bestimme_altersgruppe(alter):
 
 
 # US2: Errechnet Alter und Halbtax ab und gibt das Profil zurück
-
 def erfasse_profil():
     geburtsdatum = frage_geburtsdatum()
     alter = berechne_alter(geburtsdatum, date.today())
@@ -123,7 +125,7 @@ def erfasse_profil():
     return profil
 
 
-# ---------- US6: Vergleich günstigste Option ---------- 
+# ---------- US6: Vergleich günstigste Option ----------
 
 # Kosten mit Halbtax PLUS, gerechnet mit ganzen Paketen:
 # ist das Guthaben aufgebraucht, muss man selbst ein neues Paket kaufen
@@ -204,6 +206,7 @@ def zeige_vergleich(optionen, fahrtkosten):
 
     print("-" * 70)
 
+
 # Hinweis, wenn die beste Option Halbtax PLUS ist und nachgeladen werden muss
 def zeige_hinweis_nachladen(optionen):
     kosten, name, pakete = optionen[0]
@@ -224,7 +227,8 @@ GRENZE_FAST_GLEICH = 50
 GA_HINTERLEGUNG_TAGE = 30
 TAGE_PRO_JAHR = 365
 
-# US7: erklaert, wie eindeutig die Empfehlung ist
+
+# US7: erklärt, wie eindeutig die Empfehlung ist
 
 def zeige_begründung(optionen):
     beste_kosten, beste_name, beste_pakete = optionen[0]
