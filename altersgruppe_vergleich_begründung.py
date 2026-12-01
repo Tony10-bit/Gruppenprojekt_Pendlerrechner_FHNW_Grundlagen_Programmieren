@@ -1,6 +1,7 @@
-# US2, US6, US7 - Altersgruppe, Vergleich günstigste Option, Begründung
+# US2, US6, US7 - Altersgruppe + Klasse, Vergleich günstigste Option, Begründung
 
 from preise import PREISE, PREISSTAND, HALBTAX_FAKTOR  
+from datetime import date
 
 # ---------- US2: Altersgruppe eingeben ---------- 
 
