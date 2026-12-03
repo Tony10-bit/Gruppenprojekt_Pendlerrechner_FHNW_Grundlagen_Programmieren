@@ -20,7 +20,10 @@ from übersicht_pdf_speichern import (
     speichere_pdf,
     lade_daten,
     speichere_daten,
+    schreibe_daten,
     loesche_daten,
+    lade_geburtsdatum,
+    datum_zu_text,
     strecken_bearbeiten,
     waehle_beliebte_strecke,
     beliebte_strecke_umwandeln,
@@ -157,6 +160,21 @@ Berechnung nicht berücksichtigt.
 # Berechnung (US5 bis US9)
 # ------------------------------------------
 
+# US2: Profil abfragen, gespeichertes Geburtsdatum nur bestätigen lassen
+def profil_holen():
+    geburtsdatum = lade_geburtsdatum()
+
+    if geburtsdatum is not None:
+        antwort = Auswahl_eingeben(
+            f"\nGespeichertes Geburtsdatum: {datum_zu_text(geburtsdatum)}"
+            "\nStimmt das? (ja/nein): ",
+            ["ja", "nein"]
+        )
+        if antwort == "nein":
+            geburtsdatum = None      # -> wird in erfasse_profil neu gefragt
+
+    return erfasse_profil(geburtsdatum)
+
 # wird von Menüpunkt 1 und 2 verwendet, sobald Profil und Strecken feststehen
 def berechnung_durchfuehren(profil, strecken, reisebudget):
     summe, gesamtkosten = zeige_uebersicht(strecken, reisebudget)   # US5
@@ -172,7 +190,8 @@ def berechnung_durchfuehren(profil, strecken, reisebudget):
         zeilen = erstelle_auswertung(profil, strecken, reisebudget, optionen)
         speichere_pdf(zeilen)
 
-    speichere_daten(profil["gruppe"], profil["klasse"], strecken, reisebudget)  # US9
+    speichere_daten(profil["gruppe"], profil["klasse"], profil["geburtsdatum"],
+                    strecken, reisebudget)                              # US9
 
 
 # ------------------------------------------
@@ -205,7 +224,7 @@ def Beliebte_Strecken():
         Leer_erlaubt=True
     )
 
-    profil = erfasse_profil()                            # US2 (inkl. Klasse)
+    profil = profil_holen()                              # US2 (inkl. Klasse)
 
     # erst jetzt ist die Klasse bekannt -> passenden Preis verwenden
     strecken = []
@@ -237,7 +256,7 @@ def strecken_holen():
 
 def Strecke_hinzufuegen():
     strecken, reisebudget = strecken_holen()             # US9, US1, US3, US4
-    profil = erfasse_profil()                            # US2
+    profil = profil_holen()                            # US2
     berechnung_durchfuehren(profil, strecken, reisebudget)
 
 
@@ -291,8 +310,7 @@ def Strecke_loeschen():
         loesche_daten()
         print("Es sind keine Strecken mehr gespeichert.")
     else:
-        speichere_daten(daten["kategorie"], daten["klasse"], strecken,
-                        daten["reisebudget"])
+        schreibe_daten(daten)
 
 
 # ------------------------------------------

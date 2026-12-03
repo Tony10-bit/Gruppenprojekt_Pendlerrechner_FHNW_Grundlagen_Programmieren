@@ -5,6 +5,7 @@ from Strecke_Preis_Budget_Funktionen import (
     Auswahl_eingeben,
     Betrag_eingeben,
     Ganze_Zahl_eingeben,
+    Monate_eingeben,
     Anzahl_Fahrten_berechnen,
     Fahrtkosten_berechnen,
 )
@@ -190,19 +191,50 @@ def pfad_daten():
     return os.path.join(projektordner, "gespeicherte_daten.json")
 
 
-# US9: speichert Kategorie, Klasse, Strecken und Reisebudget
-def speichere_daten(kategorie, klasse, strecken, reisebudget):
+# wandelt ein Datum in Text um, z.B. 24.09.2004 (JSON kann kein Datum speichern)
+def datum_zu_text(datum):
+    return datum.strftime("%d.%m.%Y")
+
+
+# wandelt Text wie "24.09.2004" wieder in ein Datum um
+def text_zu_datum(text):
+    teile = text.split(".")
+    return date(int(teile[2]), int(teile[1]), int(teile[0]))
+
+
+# schreibt ein fertiges Daten-Dictionary in die JSON-Datei
+def schreibe_daten(daten):
+    with open(pfad_daten(), "w", encoding="utf-8") as f:
+        json.dump(daten, f, indent=2, ensure_ascii=False)
+
+
+# US9: speichert Kategorie, Klasse, Geburtsdatum, Strecken und Reisebudget
+def speichere_daten(kategorie, klasse, geburtsdatum, strecken, reisebudget):
     daten = {
         "kategorie": kategorie,
         "klasse": klasse,
+        "geburtsdatum": datum_zu_text(geburtsdatum),
         "strecken": strecken,
         "reisebudget": reisebudget,
     }
 
-    with open(pfad_daten(), "w", encoding="utf-8") as f:
-        json.dump(daten, f, indent=2, ensure_ascii=False)
-
+    schreibe_daten(daten)
     print("Ihre Eingaben wurden für das nächste Mal gespeichert.")
+
+
+# liest das gespeicherte Geburtsdatum, gibt None zurück wenn keines da ist
+def lade_geburtsdatum():
+    daten = lade_daten()
+
+    if daten is None or "geburtsdatum" not in daten:
+        return None
+
+    try:
+        return text_zu_datum(daten["geburtsdatum"])
+    except ValueError:
+        return None
+    except IndexError:
+        return None
 
 
 # US9: lädt die gespeicherten Daten
@@ -226,7 +258,7 @@ def loesche_daten():
         os.remove(pfad_daten())
     except FileNotFoundError:
         pass   # Datei gibt es schon nicht mehr -> nichts zu tun
-    
+
 # US9: geladene Strecken anzeigen, ergänzen oder löschen
 def strecken_bearbeiten(strecken):
     while True:
@@ -319,17 +351,28 @@ def waehle_beliebte_strecke():
     gewaehlt = beliebte[int(eingabe) - 1]
     print(f"\nGewählt: {gewaehlt['start']} - {gewaehlt['ziel']}")
 
+        # gleiche Fragen wie bei "Eigene Strecke hinzufügen"
+    print("\nWie oft fährst du diese Strecke pro Woche?")
+    print("Eine Hin- und Rückfahrt zählt als eine Fahrt.")
+    print("Falls du nicht regelmässig pro Woche fährst, gib 0 ein.")
+
     haeufigkeit = Ganze_Zahl_eingeben(
-        "Wie oft fahren Sie diese Strecke? (Nur Zahl): "
+        "Anzahl Fahrten pro Woche: ",
+        Null_erlaubt=True
     )
-    zeitraum = Auswahl_eingeben(
-        "Pro Woche oder Monat? (w/m): ",
-        ["w", "m"]
-    )
-    monate = int(Auswahl_eingeben(
-        "Wie viele Monate pro Jahr? (1/3/6/9/12): ",
-        ["1", "3", "6", "9", "12"]
-    ))
+
+    if haeufigkeit == 0:
+        print("\nWie oft fährst du diese Strecke pro Monat?")
+        haeufigkeit = Ganze_Zahl_eingeben(
+            "Anzahl Fahrten pro Monat: "
+        )
+        zeitraum = "m"
+    else:
+        zeitraum = "w"
+
+    print("\nWährend wie vielen Monaten pro Jahr")
+    print("nutzt du diese Verbindung?")
+    monate = Monate_eingeben()
 
     auswahl = {
         "start": gewaehlt["start"],

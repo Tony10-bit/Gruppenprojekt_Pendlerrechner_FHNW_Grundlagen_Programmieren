@@ -96,8 +96,10 @@ def bestimme_altersgruppe(alter):
 
 
 # US2: Errechnet Alter und Halbtax ab und gibt das Profil zurück
-def erfasse_profil():
-    geburtsdatum = frage_geburtsdatum()
+# ist das Geburtsdatum schon bekannt, wird es nicht nochmals gefragt
+def erfasse_profil(geburtsdatum=None):
+    if geburtsdatum is None:
+        geburtsdatum = frage_geburtsdatum()
     alter = berechne_alter(geburtsdatum, date.today())
     gruppe = bestimme_altersgruppe(alter)
     hat_halbtax = frage_halbtax()
@@ -120,8 +122,8 @@ def erfasse_profil():
     if alter <= ALTER_GRATIS_BIS:
         print("Hinweis: Kinder unter 6 Jahren reisen in Begleitung gratis.")
 
-    profil = {"alter": alter, "gruppe": gruppe, "klasse": klasse,
-              "preise": preise}
+    profil = {"geburtsdatum": geburtsdatum, "alter": alter, "gruppe": gruppe,
+              "klasse": klasse, "preise": preise}
     return profil
 
 
