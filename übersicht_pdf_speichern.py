@@ -5,14 +5,13 @@ from Strecke_Preis_Budget_Funktionen import (
     Auswahl_eingeben,
     Betrag_eingeben,
     Ganze_Zahl_eingeben,
+    Anzahl_Fahrten_berechnen,
+    Fahrtkosten_berechnen,
 )
 from preise import PREISSTAND
 import os
 import json
 from datetime import date
-
-# die Preise in preise.py gelten nur für die 2. Klasse
-KLASSE = "2. Klasse"
 
 
 # Betrag schön formatieren
@@ -86,7 +85,7 @@ def erstelle_auswertung(profil, strecken, reisebudget, optionen):
     zeilen.append("Auswertung Pendlerrechner")
     zeilen.append("=" * 50)
     zeilen.append(f"Kategorie: {profil['gruppe']} ({profil['alter']} Jahre)")
-    zeilen.append(f"Klasse:    {KLASSE}")
+    zeilen.append(f"Klasse:    {profil['klasse']}. Klasse")
 
     # Strecken
     zeilen.append("")
@@ -192,10 +191,10 @@ def pfad_daten():
 
 
 # US9: speichert Kategorie, Klasse, Strecken und Reisebudget
-def speichere_daten(kategorie, strecken, reisebudget):
+def speichere_daten(kategorie, klasse, strecken, reisebudget):
     daten = {
         "kategorie": kategorie,
-        "klasse": KLASSE,
+        "klasse": klasse,
         "strecken": strecken,
         "reisebudget": reisebudget,
     }
@@ -221,7 +220,13 @@ def lade_daten():
         print("Die gespeicherte Datei ist beschädigt und wird ignoriert.")
         return None
 
-
+# US9: löscht die gespeicherten Daten komplett
+def loesche_daten():
+    try:
+        os.remove(pfad_daten())
+    except FileNotFoundError:
+        pass   # Datei gibt es schon nicht mehr -> nichts zu tun
+    
 # US9: geladene Strecken anzeigen, ergänzen oder löschen
 def strecken_bearbeiten(strecken):
     while True:
@@ -250,3 +255,107 @@ def strecken_bearbeiten(strecken):
                 print("Bitte mindestens eine Strecke erfassen.")
             else:
                 return strecken
+
+# ---------- Beliebte Strecken ----------
+
+# Pfad der Datei mit den beliebten Strecken im Projektordner
+def pfad_beliebte_strecken():
+    projektordner = os.path.dirname(os.path.abspath(__file__))
+    return os.path.join(projektordner, "beliebte_strecken.json")
+
+
+# liest die beliebten Strecken, gibt eine leere Liste zurück bei Problemen
+def lade_beliebte_strecken():
+    try:
+        with open(pfad_beliebte_strecken(), encoding="utf-8") as f:
+            return json.load(f)
+
+    except FileNotFoundError:
+        print("Die Datei beliebte_strecken.json wurde nicht gefunden.")
+        return []
+
+    except ValueError:
+        print("Die Datei beliebte_strecken.json ist beschädigt.")
+        return []
+
+
+# zeigt die beliebten Strecken als Tabelle mit beiden Klassen an
+def zeige_beliebte_strecken(beliebte):
+    print("\n================== Beliebte Strecken ==================")
+    print(f"{'Nr.':<5}{'Von':<14}{'Nach':<14}{'2. Klasse':>11}{'1. Klasse':>11}")
+    print("-" * 55)
+
+    for nummer, strecke in enumerate(beliebte, 1):
+        preis_2 = f"CHF {strecke['preis_2']:.2f}"
+        preis_1 = f"CHF {strecke['preis_1']:.2f}"
+        print(f"{nummer:<5}{strecke['start']:<14}{strecke['ziel']:<14}"
+              f"{preis_2:>11}{preis_1:>11}")
+
+    print("-" * 55)
+    print("Preise = Normalpreis Hin- und Rückfahrt ohne Abo")
+
+
+# lässt eine beliebte Strecke wählen und fragt Häufigkeit, Zeitraum und Monate ab
+# gibt ein neues Dictionary zurück (die Liste der beliebten Strecken bleibt gleich)
+# oder None, wenn der Benutzer zurück will
+def waehle_beliebte_strecke():
+    beliebte = lade_beliebte_strecken()
+
+    if len(beliebte) == 0:
+        return None
+
+    zeige_beliebte_strecken(beliebte)
+
+    while True:
+        eingabe = input("\nNummer der Strecke wählen (0 = zurück): ").strip()
+
+        if eingabe == "0":
+            return None
+        elif eingabe.isdigit() and 1 <= int(eingabe) <= len(beliebte):
+            break
+        else:
+            print(f"Bitte eine Zahl von 0 bis {len(beliebte)} eingeben.")
+
+    gewaehlt = beliebte[int(eingabe) - 1]
+    print(f"\nGewählt: {gewaehlt['start']} - {gewaehlt['ziel']}")
+
+    haeufigkeit = Ganze_Zahl_eingeben(
+        "Wie oft fahren Sie diese Strecke? (Nur Zahl): "
+    )
+    zeitraum = Auswahl_eingeben(
+        "Pro Woche oder Monat? (w/m): ",
+        ["w", "m"]
+    )
+    monate = int(Auswahl_eingeben(
+        "Wie viele Monate pro Jahr? (1/3/6/9/12): ",
+        ["1", "3", "6", "9", "12"]
+    ))
+
+    auswahl = {
+        "start": gewaehlt["start"],
+        "ziel": gewaehlt["ziel"],
+        "preis_1": gewaehlt["preis_1"],
+        "preis_2": gewaehlt["preis_2"],
+        "haeufigkeit": haeufigkeit,
+        "zeitraum": zeitraum,
+        "monate": monate,
+    }
+    return auswahl
+
+
+# macht aus einer Auswahl eine normale Strecke mit dem Preis der gewählten Klasse
+# Format wie bei Strecke_erfassen(): [Start, Ziel, Häufigkeit, Zeitraum,
+#                                     Monate, Normalpreis, Kosten]
+def beliebte_strecke_umwandeln(auswahl, klasse):
+    if klasse == 1:
+        preis = auswahl["preis_1"]
+    else:
+        preis = auswahl["preis_2"]
+
+    anzahl_fahrten = Anzahl_Fahrten_berechnen(
+        auswahl["haeufigkeit"], auswahl["zeitraum"], auswahl["monate"]
+    )
+    kosten = Fahrtkosten_berechnen(anzahl_fahrten, preis)
+
+    return [auswahl["start"], auswahl["ziel"], auswahl["haeufigkeit"],
+            auswahl["zeitraum"], auswahl["monate"], preis, kosten]

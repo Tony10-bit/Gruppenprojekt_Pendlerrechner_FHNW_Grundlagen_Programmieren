@@ -1,0 +1,8 @@
+[
+  {"start": "Zürich HB", "ziel": "Bern",      "preis_2": 106.00, "preis_1": 182.00},
+  {"start": "Basel SBB", "ziel": "Zürich HB", "preis_2": 72.00,  "preis_1": 124.00},
+  {"start": "Aarau",     "ziel": "Zürich HB", "preis_2": 54.00,  "preis_1": 92.00},
+  {"start": "Olten",     "ziel": "Bern",      "preis_2": 60.00,  "preis_1": 102.00},
+  {"start": "Basel SBB", "ziel": "Olten",     "preis_2": 17.20,  "preis_1": 29.40},
+  {"start": "Lenzburg",  "ziel": "Aarau",     "preis_2": 8.40,   "preis_1": 14.40}
+]

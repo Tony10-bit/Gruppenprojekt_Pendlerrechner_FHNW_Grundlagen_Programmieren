@@ -1,0 +1,38 @@
+# ==================================================
+# Pendlerrechner - benoetigte Python-Pakete
+# ==================================================
+#
+# Vor dem ersten Start muss fpdf2 installiert werden.
+# fpdf2 wird gebraucht, um die Auswertung als PDF zu speichern.
+#
+# Installation (im Terminal, im Projektordner):
+#
+#     py -m pip install -r requirements.txt
+#
+# Falls "py" nicht gefunden wird:
+#
+#     python -m pip install -r requirements.txt
+#
+# Danach den Pendlerrechner mit main.py starten.
+#
+# --------------------------------------------------
+# Optional: PDF direkt in VS Code anzeigen
+# --------------------------------------------------
+#
+# Die Auswertung wird im Ordner "Auswertung" gespeichert.
+# Um sie direkt in VS Code zu oeffnen, kann eine
+# PDF-Erweiterung installiert werden:
+#
+#   1. In VS Code links auf "Extensions" klicken
+#      (oder Ctrl + Shift + X druecken)
+#   2. Nach "PDF" suchen, z.B. "vscode-pdf"
+#   3. Auf "Install" klicken
+#   4. Danach die PDF-Datei im Explorer von VS Code
+#      anklicken, sie oeffnet sich direkt im Editor
+#
+# Ohne Erweiterung kann die PDF-Datei auch einfach im
+# Ordner "Auswertung" mit einem normalen PDF-Programm
+# geoeffnet werden.
+# ==================================================
+
+fpdf2>=2.5.2

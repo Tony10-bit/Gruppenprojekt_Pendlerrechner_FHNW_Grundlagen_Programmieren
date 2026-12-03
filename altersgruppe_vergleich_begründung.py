@@ -249,17 +249,17 @@ def zeige_begründung(optionen):
     # bei kleinem Unterschied: Tipp, welche Option flexibler ist
     if differenz < GRENZE_FAST_GLEICH:
         print("Der Unterschied ist klein. Tipp:")
-    if beste_name == "GA" or zweite_name == "GA":
+        if beste_name == "GA" or zweite_name == "GA":
             print("Mit dem GA fahren Sie unbegrenzt. Wenn Sie öfter fahren "
-                  "als geplant, lohnt sich das GA.")
-    elif "PLUS" in beste_name or "PLUS" in zweite_name:
+                    "als geplant, lohnt sich das GA.")
+        elif "PLUS" in beste_name or "PLUS" in zweite_name:
             print("Bei Halbtax PLUS bezahlen Sie das Guthaben im Voraus. "
-                  "Fahren Sie weniger als geplant, verfällt der Bonus.")
+                    "Fahren Sie weniger als geplant, verfällt der Bonus.")
             print("Das kleinere Paket oder Halbtax allein ist darum "
-                  "flexibler.")
+                    "flexibler.")
         else:
             print("Wenn Sie öfter fahren als geplant, lohnt sich das "
-                  "Halbtax.")
+                    "Halbtax.")
 
     for kosten, name, pakete in optionen:
         if name == "GA" and name != beste_name:

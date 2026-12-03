@@ -1,3 +1,32 @@
+# Pendlerrechner - Startpunkt der App
+# startet alle User Stories in der richtigen Reihenfolge
+
+# ------------------------------------------
+# Imports
+# ------------------------------------------
+
+from Strecke_Preis_Budget_Funktionen import Auswahl_eingeben, Betrag_eingeben
+from altersgruppe_vergleich_begründung import (
+    erfasse_profil,
+    berechne_optionen,
+    zeige_vergleich,
+    zeige_hinweis_nachladen,
+    zeige_begründung,
+)
+from übersicht_pdf_speichern import (
+    erfasse_strecken_und_budget,
+    zeige_uebersicht,
+    erstelle_auswertung,
+    speichere_pdf,
+    lade_daten,
+    speichere_daten,
+    loesche_daten,
+    strecken_bearbeiten,
+    waehle_beliebte_strecke,
+    beliebte_strecke_umwandeln,
+)
+
+
 # ------------------------------------------
 # Installationsabfrage
 # ------------------------------------------
@@ -22,7 +51,7 @@ def Installation_pruefen():
 
         elif Auswahl == "nein":
             print("\nBitte führe folgenden Befehl im Terminal aus:")
-            print("\n    pip install -r requirements.txt")
+            print("\n    py -m pip install -r requirements.txt")
             print("\nStarte danach den Pendelrechner erneut.")
             return False
 
@@ -125,55 +154,11 @@ Berechnung nicht berücksichtigt.
 
 
 # ------------------------------------------
-# Programmstart
+# Berechnung (US5 bis US9)
 # ------------------------------------------
 
-if __name__ == "__main__":
-    if Installation_pruefen():
-        Hauptmenu()# Pendlerrechner - Startpunkt der App
-# startet alle User Stories in der richtigen Reihenfolge
-
-from Strecke_Preis_Budget_Funktionen import Auswahl_eingeben
-from alter_vergleich_begruendung import (
-    erfasse_profil,
-    berechne_optionen,
-    zeige_vergleich,
-    zeige_hinweis_nachladen,
-    zeige_begründung,
-)
-from uebersicht_pdf_speichern import (
-    erfasse_strecken_und_budget,
-    zeige_uebersicht,
-    erstelle_auswertung,
-    speichere_pdf,
-    lade_daten,
-    speichere_daten,
-    strecken_bearbeiten,
-)
-
-
-# US9 + US1, US3, US4: gespeicherte Daten laden oder neu erfassen
-def strecken_holen():
-    daten = lade_daten()
-
-    if daten is not None:
-        antwort = Auswahl_eingeben(
-            "Gespeicherte Daten gefunden. Laden? (ja/nein): ",
-            ["ja", "nein"]
-        )
-        if antwort == "ja":
-            strecken = strecken_bearbeiten(daten["strecken"])
-            return strecken, daten["reisebudget"]
-
-    return erfasse_strecken_und_budget()
-
-
-def main():
-    print("Willkommen beim Pendlerrechner\n")
-
-    strecken, reisebudget = strecken_holen()             # US9, US1, US3, US4
-    profil = erfasse_profil()                            # US2
-
+# wird von Menüpunkt 1 und 2 verwendet, sobald Profil und Strecken feststehen
+def berechnung_durchfuehren(profil, strecken, reisebudget):
     summe, gesamtkosten = zeige_uebersicht(strecken, reisebudget)   # US5
 
     optionen = berechne_optionen(gesamtkosten, profil["preise"])    # US6
@@ -187,9 +172,133 @@ def main():
         zeilen = erstelle_auswertung(profil, strecken, reisebudget, optionen)
         speichere_pdf(zeilen)
 
-    speichere_daten(profil["gruppe"], strecken, reisebudget)        # US9
+    speichere_daten(profil["gruppe"], profil["klasse"], strecken, reisebudget)  # US9
 
+
+# ------------------------------------------
+# Menüpunkt 1: Beliebte Strecken
+# ------------------------------------------
+
+def Beliebte_Strecken():
+    auswahlen = []
+    weitere = "ja"
+
+    while weitere == "ja":
+        auswahl = waehle_beliebte_strecke()
+
+        # Benutzer hat 0 = zurück gewählt oder Datei fehlt
+        if auswahl is None:
+            break
+
+        auswahlen.append(auswahl)
+        weitere = Auswahl_eingeben(
+            "\nWeitere beliebte Strecke hinzufügen? (ja/nein): ",
+            ["ja", "nein"]
+        )
+
+    # keine Strecke gewählt -> zurück ins Hauptmenü
+    if len(auswahlen) == 0:
+        return
+
+    reisebudget = Betrag_eingeben(                       # US4
+        "\nZusätzliches Jahresbudget in CHF (Enter = 0): ",
+        Leer_erlaubt=True
+    )
+
+    profil = erfasse_profil()                            # US2 (inkl. Klasse)
+
+    # erst jetzt ist die Klasse bekannt -> passenden Preis verwenden
+    strecken = []
+    for auswahl in auswahlen:
+        strecken.append(beliebte_strecke_umwandeln(auswahl, profil["klasse"]))
+
+    berechnung_durchfuehren(profil, strecken, reisebudget)
+
+
+# ------------------------------------------
+# Menüpunkt 2: Eigene Strecke hinzufügen
+# ------------------------------------------
+
+# US9 + US1, US3, US4: gespeicherte Daten laden oder neu erfassen
+def strecken_holen():
+    daten = lade_daten()
+
+    if daten is not None and len(daten["strecken"]) > 0:
+        antwort = Auswahl_eingeben(
+            "Gespeicherte Daten gefunden. Laden? (ja/nein): ",
+            ["ja", "nein"]
+        )
+        if antwort == "ja":
+            strecken = strecken_bearbeiten(daten["strecken"])
+            return strecken, daten["reisebudget"]
+
+    return erfasse_strecken_und_budget()
+
+
+def Strecke_hinzufuegen():
+    strecken, reisebudget = strecken_holen()             # US9, US1, US3, US4
+    profil = erfasse_profil()                            # US2
+    berechnung_durchfuehren(profil, strecken, reisebudget)
+
+
+# ------------------------------------------
+# Menüpunkt 3: Gespeicherte Strecken anzeigen
+# ------------------------------------------
+
+def Strecken_anzeigen():
+    daten = lade_daten()
+
+    if daten is None or len(daten["strecken"]) == 0:
+        print("\nEs sind noch keine Strecken gespeichert.")
+        return
+
+    zeige_uebersicht(daten["strecken"], daten["reisebudget"])
+
+
+# ------------------------------------------
+# Menüpunkt 4: Gespeicherte Strecke löschen
+# (nur eigene gespeicherte Strecken, nie die beliebten Strecken)
+# ------------------------------------------
+
+def Strecke_loeschen():
+    daten = lade_daten()
+
+    if daten is None or len(daten["strecken"]) == 0:
+        print("\nEs sind noch keine Strecken gespeichert.")
+        return
+
+    strecken = daten["strecken"]
+
+    print("\nGespeicherte Strecken:")
+    for nummer, strecke in enumerate(strecken, 1):
+        print(f"{nummer}. {strecke[0]} - {strecke[1]}")
+
+    while True:
+        eingabe = input("\nWelche Nummer löschen? (0 = zurück): ").strip()
+
+        if eingabe == "0":
+            return
+        elif eingabe.isdigit() and 1 <= int(eingabe) <= len(strecken):
+            break
+        else:
+            print(f"Bitte eine Zahl von 0 bis {len(strecken)} eingeben.")
+
+    geloescht = strecken.pop(int(eingabe) - 1)
+    print(f"Strecke {geloescht[0]} - {geloescht[1]} wurde gelöscht.")
+
+    # letzte Strecke gelöscht -> gespeicherte Daten ganz entfernen
+    if len(strecken) == 0:
+        loesche_daten()
+        print("Es sind keine Strecken mehr gespeichert.")
+    else:
+        speichere_daten(daten["kategorie"], daten["klasse"], strecken,
+                        daten["reisebudget"])
+
+
+# ------------------------------------------
+# Programmstart
+# ------------------------------------------
 
 if __name__ == "__main__":
-    main()
-
+    if Installation_pruefen():
+        Hauptmenu()
