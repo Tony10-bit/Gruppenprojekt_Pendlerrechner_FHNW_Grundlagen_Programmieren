@@ -83,12 +83,12 @@ def Auswahl_eingeben(Frage, Optionen):
 def Monate_eingeben():
 
     while True:
-        Eingabe = input("Anzahl Monate (0-12): ").strip()
+        Eingabe = input("Anzahl Monate (1-12): ").strip()
 
         # Keine Eingabe
         if Eingabe == "":
             print("Du hast keine Zahl eingegeben.")
-            print("Bitte gib eine Zahl zwischen 0 und 12 ein.")
+            print("Bitte gib eine Zahl zwischen 1 und 12 ein.")
 
         # Dezimalzahlen
         elif "." in Eingabe or "," in Eingabe:
@@ -99,17 +99,17 @@ def Monate_eingeben():
                 Monate = int(Eingabe)
 
                 # Gültige Eingabe
-                if 0 <= Monate <= 12:
+                if 1 <= Monate <= 12:
                     return Monate
 
                 # Negative Zahl
-                elif Monate < 0:
-                    print("Die Anzahl Monate darf nicht negativ sein.")
+                elif Monate < 1:
+                    print("Bitte gib mindestens 1 Monat ein.")
 
                 # Mehr als 12 Monate
                 else:
                     print("Ein Jahr hat maximal 12 Monate.")
-                    print("Bitte gib eine Zahl zwischen 0 und 12 ein.")
+                    print("Bitte gib eine Zahl zwischen 1 und 12 ein.")
 
             except ValueError:
                 print("Ungültige Eingabe.")
