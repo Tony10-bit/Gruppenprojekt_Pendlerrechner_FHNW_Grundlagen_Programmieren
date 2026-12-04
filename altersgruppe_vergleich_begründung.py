@@ -240,7 +240,6 @@ def zeige_begründung(optionen):
     print("\nBegründung der Empfehlung")
     print(f"Beste Option:      {beste_name} (CHF {beste_kosten:.2f})")
     print(f"Zweitbeste Option: {zweite_name} (CHF {zweite_kosten:.2f})")
-    print(f"Differenz:         CHF {differenz:.2f} pro Jahr")
 
     if round(differenz, 2) == 0:
         print(f"{beste_name} und {zweite_name} kosten gleich viel.")
