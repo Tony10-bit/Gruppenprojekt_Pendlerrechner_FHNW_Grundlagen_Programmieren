@@ -200,7 +200,7 @@ def zeige_vergleich(optionen, fahrtkosten):
         if pakete > 1:
             text = text + f"  ({pakete} Pakete nötig)" 
 
-        if round(kosten, 2) == beste_kosten:
+        if rang == 1:
             text = text + "  <- Beste Option"
 
         print(text)
