@@ -176,7 +176,7 @@ def profil_holen():
     return erfasse_profil(geburtsdatum)
 
 # wird von Menüpunkt 1 und 2 verwendet, sobald Profil und Strecken feststehen
-def berechnung_durchfuehren(profil, strecken, reisebudget):
+def berechnung_durchfuehren(profil, strecken, reisebudget, speichern=True):
     summe, gesamtkosten = zeige_uebersicht(strecken, reisebudget)   # US5
 
     optionen = berechne_optionen(gesamtkosten, profil["preise"])    # US6
@@ -191,8 +191,10 @@ def berechnung_durchfuehren(profil, strecken, reisebudget):
         zeilen = erstelle_auswertung(profil, strecken, reisebudget, optionen)
         speichere_pdf(zeilen)
 
-    speichere_daten(profil["gruppe"], profil["klasse"], profil["geburtsdatum"],
-                    strecken, reisebudget)                              # US9
+     # beliebte Strecken nicht speichern, sonst gehen eigene Strecken verloren
+    if speichern:
+        speichere_daten(profil["gruppe"], profil["klasse"],
+                        profil["geburtsdatum"], strecken, reisebudget)  # US9
 
 
 # ------------------------------------------
@@ -232,7 +234,7 @@ def Beliebte_Strecken():
     for auswahl in auswahlen:
         strecken.append(beliebte_strecke_umwandeln(auswahl, profil["klasse"]))
 
-    berechnung_durchfuehren(profil, strecken, reisebudget)
+    berechnung_durchfuehren(profil, strecken, reisebudget, speichern=False)
 
 
 # ------------------------------------------
