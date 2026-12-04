@@ -12,6 +12,7 @@ from altersgruppe_vergleich_begründung import (
     zeige_vergleich,
     zeige_hinweis_nachladen,
     zeige_begründung,
+    zeige_infos,
 )
 from übersicht_pdf_speichern import (
     erfasse_strecken_und_budget,
@@ -181,7 +182,8 @@ def berechnung_durchfuehren(profil, strecken, reisebudget):
     optionen = berechne_optionen(gesamtkosten, profil["preise"])    # US6
     zeige_vergleich(optionen, gesamtkosten)
     zeige_hinweis_nachladen(optionen)
-    zeige_begründung(optionen)                           # US7
+    zeige_begründung(optionen) # US7
+    zeige_infos(profil["preise"], profil["gruppe"]) # US7
 
     antwort = Auswahl_eingeben("\nAuswertung als PDF speichern? (ja/nein): ",
                                ["ja", "nein"])
