@@ -98,7 +98,6 @@ Fahrhäufigkeit vergleicht das Programm:
     - Einzelfahrten ohne Abonnement
     - Halbtax
     - Halbtax PLUS
-    - Streckenabonnement
     - Generalabonnement (GA)
 
 Hinweis:
