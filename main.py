@@ -41,7 +41,7 @@ def Installation_pruefen():
     print("=" * 52)
 
     print("\nFür die Erstellung von PDF-Dokumenten benötigt")
-    print("der Pendelrechner zusätzliche Python-Bibliotheken.")
+    print("der Pendlerrechner zusätzliche Python-Bibliotheken.")
 
     while True:
         Auswahl = input(
@@ -50,13 +50,13 @@ def Installation_pruefen():
         ).lower().strip()
 
         if Auswahl == "ja":
-            print("\nDer Pendelrechner wird gestartet.")
+            print("\nDer Pendlerrechner wird gestartet.")
             return True
 
         elif Auswahl == "nein":
             print("\nBitte führe folgenden Befehl im Terminal aus:")
             print("\n    py -m pip install -r requirements.txt")
-            print("\nStarte danach den Pendelrechner erneut.")
+            print("\nStarte danach den Pendlerrechner erneut.")
             return False
 
         else:
@@ -73,7 +73,7 @@ def Hauptmenu():
         print(r"""
 +==================================================+
 |                                                  |
-|                  PENDELRECHNER                   |
+|                  Pendlerrechner                  |
 |                                                  |
 |                 <+> SBB CFF FFS                  |
 |                                                  |
@@ -87,9 +87,9 @@ def Hauptmenu():
 |  ==============================================  |
 +==================================================+
 
-Willkommen zum Pendelrechner!
+Willkommen zum Pendlerrechner!
 
-Der Pendelrechner hilft dir dabei, das günstigste
+Der Pendlerrechner hilft dir dabei, das günstigste
 ÖV-Angebot für dein individuelles Reiseverhalten
 in der Schweiz zu finden.
 
@@ -140,7 +140,7 @@ Berechnung nicht berücksichtigt.
         # Programm beenden
         elif Auswahl == "0":
             print("\n" + "=" * 52)
-            print("Vielen Dank für die Nutzung des Pendelrechners!")
+            print("Vielen Dank für die Nutzung des Pendlerrechners!")
             print("Wir wünschen dir eine gute Fahrt.")
             print("=" * 52)
             break
