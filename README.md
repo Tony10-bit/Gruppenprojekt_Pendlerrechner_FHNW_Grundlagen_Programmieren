@@ -1,4 +1,4 @@
-# 🚆 Pendelrechner – Welches ÖV-Abo lohnt sich?
+# 🚆 Pendlerrechner –-> Welches ÖV-Abo lohnt sich?
  
 Python-Konsolenprogramm, das für das persönliche Reiseverhalten das
 günstigste ÖV-Angebot in der Schweiz findet: kein Abo, Halbtax,
