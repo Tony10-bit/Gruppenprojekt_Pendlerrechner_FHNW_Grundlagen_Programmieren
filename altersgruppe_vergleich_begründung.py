@@ -330,7 +330,7 @@ def info_ga(preise, gruppe):
         print("es rechtzeitig kündigen.")
     elif gruppe == "Jugend":
         print("\nGA Jugend")
-        print("Dieses GA gibt es nur bis zum Tag vor Ihrem 25. Geburtstag.")
+        print("Dieses GA gibt es nur bis zum Tag vor deinem 25. Geburtstag.")
         print("Danach wird es automatisch in ein GA für 25-Jährige")
         print("umgewandelt und mit der nächsten Rechnung teurer verrechnet.")
 
