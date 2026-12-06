@@ -249,7 +249,7 @@ def zeige_begründung(optionen):
     # bei kleinem Unterschied: Tipp, welche Option flexibler ist
     if differenz < GRENZE_FAST_GLEICH:
         print("Der Unterschied ist klein. Tipp:")
-                if beste_name == "GA" or zweite_name == "GA":
+        if beste_name == "GA" or zweite_name == "GA":
             print("Mit dem GA fährst du unbegrenzt. Wenn du öfter fährst "
                   "als geplant, lohnt sich das GA.")
         elif "PLUS" in beste_name or "PLUS" in zweite_name:
