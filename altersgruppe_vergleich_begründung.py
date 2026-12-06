@@ -59,7 +59,7 @@ def berechne_alter(geburtsdatum, heute):
 # fragt nach der Klasse, gibt 1 oder 2 zurueck
 def frage_klasse():
     while True:
-        antwort = input("In welcher Klasse reisen Sie? (1/2): ").strip()
+        antwort = input("In welcher Klasse reist du? (1/2): ").strip()
 
         if antwort == "1" or antwort == "2":
             return int(antwort)
@@ -70,7 +70,7 @@ def frage_klasse():
 # fragt, ob man schon ein Halbtax hat (True = ja, False = nein)
 def frage_halbtax():
     while True:
-        antwort = input("Besitzen Sie bereits ein Halbtax? (ja/nein): ")
+        antwort = input("Besitzt du bereits ein Halbtax? (ja/nein): ")
         antwort = antwort.strip().lower()
 
         if antwort == "ja":
@@ -215,7 +215,7 @@ def zeige_hinweis_nachladen(optionen):
 
     if pakete > 1:
         print(f"Hinweis: Bei {name} reicht ein Guthaben nicht für das "
-              f"ganze Jahr. Sie müssen {pakete - 1}x selbst ein neues "
+              f"ganze Jahr. Du musst {pakete - 1}x selbst ein neues "
               "Paket kaufen.")
         print("Das GA gilt dagegen das ganze Jahr ohne Nachladen.")
 
@@ -271,8 +271,8 @@ def zeige_begründung(optionen):
             if mehrkosten <= gutschrift:
                 ga_mit_hinterlegung = kosten - gutschrift
                 print(f"Hinweis: Das GA ist CHF {mehrkosten:.2f} teurer.")
-                print(f"Wenn Sie es {GA_HINTERLEGUNG_TAGE} Tage "
-                      f"hinterlegen, erhalten Sie CHF {gutschrift:.2f} "
+                print(f"Wenn du es {GA_HINTERLEGUNG_TAGE} Tage "
+                      f"hinterlegen, erhälst du CHF {gutschrift:.2f} "
                       "zurück.")
                 print(f"Dann kostet das GA nur CHF {ga_mit_hinterlegung:.2f}"
                       " und ist die günstigste Option.")
@@ -282,35 +282,35 @@ def zeige_begründung(optionen):
 
 def info_einzelbillette():
     print("\nKein Abo (Einzelbillette)")
-    print("Sie kaufen jedes Billett zum vollen Preis.")
-    print("Das lohnt sich, wenn Sie nur selten mit dem ÖV fahren.")
+    print("Du kaufst jedes Billett zum vollen Preis.")
+    print("Das lohnt sich, wenn du nur selten mit dem ÖV fahren.")
 
 
 def info_halbtax(preise):
     print("\nHalbtax")
     if preise["halbtax"] == 0:
-        print("Für Sie fallen keine Kosten für das Halbtax an.")
+        print("Für dich fallen keine Kosten für das Halbtax an.")
     else:
         print(f"Das Halbtax kostet CHF {preise['halbtax']} pro Jahr.")
-    print("Damit bezahlen Sie für fast alle Billette nur den halben Preis.")
-    print("Es lohnt sich, sobald Sie mehr als das Doppelte des Abopreises")
-    print("für Billette ausgeben würden.")
+    print("Damit bezahlst du für fast alle Billette nur den halben Preis.")
+    print("Es lohnt sich, sobald du mehr als das Doppelte des Abopreises")
+    print("für Billette ausgeben würdest.")
 
 
 def info_halbtax_plus(preise):
     print("\nHalbtax PLUS")
-    print("Halbtax PLUS ist ein Guthaben, das Sie im Voraus kaufen.")
-    print("Sie bezahlen weniger, als Sie an Guthaben erhalten.")
-    print("Mit dem Guthaben kaufen Sie Billette zum Halbtax-Preis.")
+    print("Halbtax PLUS ist ein Guthaben, das du im Voraus kaufst.")
+    print("Du bezahlst weniger, als du an Guthaben erhälst.")
+    print("Mit dem Guthaben kaufst du Billette zum Halbtax-Preis.")
     print("Halbtax PLUS gibt es nur zusammen mit einem Halbtax.")
-    print("\nEin Paket ist ein Guthaben, das Sie auf einmal kaufen:")
+    print("\nEin Paket ist ein Guthaben, das du auf einmal kaufst:")
     for name, paket in preise["plus"].items():
         paket_preis, guthaben = paket
         bonus = guthaben - paket_preis
-        print(f"  {name}: Sie bezahlen CHF {paket_preis} und erhalten "
+        print(f"  {name}: Du bezahlst CHF {paket_preis} und erhälst "
               f"CHF {guthaben} (CHF {bonus} Bonus)")
-    print("Ist das Guthaben aufgebraucht, kaufen Sie selbst ein neues Paket.")
-    print("Bleibt Geld übrig, erhalten Sie Ihre eigene Einzahlung zurück,")
+    print("Ist das Guthaben aufgebraucht, kaufst du selbst ein neues Paket.")
+    print("Bleibt Geld übrig, erhälst du deine eigene Einzahlung zurück,")
     print("der Bonus verfällt.")
 
 
@@ -319,15 +319,15 @@ def info_ga(preise, gruppe):
     gutschrift = tag_wert * GA_HINTERLEGUNG_TAGE
     print("\nGA (Generalabonnement)")
     print(f"Das GA kostet CHF {preise['ga']} pro Jahr.")
-    print("Damit fahren Sie ein Jahr lang mit Zug, Bus, Tram und den")
+    print("Damit fährst du ein Jahr lang mit Zug, Bus, Tram und den")
     print("meisten Schiffen in der ganzen Schweiz, ohne Billett.")
 
     if gruppe == "25 Jahre":
         print("\nGA für 25-Jährige")
-        print("Dieses GA gibt es nur, solange Sie 25 Jahre alt sind.")
-        print("Nach Ihrem 26. Geburtstag wird es automatisch in ein")
+        print("Dieses GA gibt es nur, solange du 25 Jahre alt bist.")
+        print("Nach deinem 26. Geburtstag wird es automatisch in ein")
         print("GA Erwachsene umgewandelt und mit der nächsten Rechnung")
-        print("teurer verrechnet. Wenn Sie das nicht möchten, müssen Sie")
+        print("teurer verrechnet. Wenn du das nicht möchtest, muss du es")
         print("es rechtzeitig kündigen.")
     elif gruppe == "Jugend":
         print("\nGA Jugend")
@@ -336,12 +336,12 @@ def info_ga(preise, gruppe):
         print("umgewandelt und mit der nächsten Rechnung teurer verrechnet.")
 
     print("\nGA hinterlegen")
-    print("Wenn Sie das GA eine Zeit lang nicht brauchen, z.B. in den")
-    print("Ferien, können Sie es hinterlegen. Das ist gratis.")
+    print("Wenn du das GA eine Zeit lang nicht brauchst, z.B. in den")
+    print("Ferien, kannst du es hinterlegen. Das ist gratis.")
     print(f"Pro Abojahr sind höchstens {GA_HINTERLEGUNG_TAGE} Tage möglich.")
-    print("Für jeden hinterlegten Tag erhalten Sie einen Teil des")
+    print("Für jeden hinterlegten Tag erhälst du einen Teil des")
     print("Jahrespreises zurück: GA-Preis x Tage / 365.")
-    print(f"Ein Tag bringt Ihnen CHF {tag_wert:.2f}, "
+    print(f"Ein Tag bringt dir CHF {tag_wert:.2f}, "
           f"{GA_HINTERLEGUNG_TAGE} Tage bringen CHF {gutschrift:.2f}.")
     print(f"Mit {GA_HINTERLEGUNG_TAGE} Tagen Hinterlegung kostet das GA "
           f"noch CHF {preise['ga'] - gutschrift:.2f}.")
@@ -350,7 +350,7 @@ def info_ga(preise, gruppe):
 # fragt, zu welcher Option man mehr wissen möchte, bis 0 gewählt wird
 def zeige_infos(preise, gruppe):
     while True:
-        print("\nMöchten Sie mehr Informationen zu einer Option?")
+        print("\nMöchtest du mehr Informationen zu einer Option?")
         print("1 = GA")
         print("2 = Halbtax")
         print("3 = Halbtax PLUS")
