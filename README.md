@@ -29,7 +29,7 @@ vergleichen. Viele bezahlen deshalb mehr als nötig.
  
 Eine Studentin pendelt viermal pro Woche von Aarau nach Zürich und besucht
 einmal im Monat ihre Familie in Basel. Vor der Verlängerung ihres Abos
-startet sie den Pendelrechner. Sie wählt eine beliebte Strecke oder erfasst
+startet sie den Pendlerrechner. Sie wählt eine beliebte Strecke oder erfasst
 ihre eigenen, gibt ein Budget für Freizeitfahrten und ihr Geburtsdatum ein
 und erhält ein Ranking aller Optionen mit Begründung. Bei Bedarf liest sie
 Informationen zu den einzelnen Abos nach, zum Beispiel zur GA-Hinterlegung.
