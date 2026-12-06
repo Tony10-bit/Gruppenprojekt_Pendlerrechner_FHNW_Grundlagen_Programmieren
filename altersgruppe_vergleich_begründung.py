@@ -2,7 +2,7 @@
 # Begründung
 from preise import PREISE, PREISSTAND, HALBTAX_FAKTOR
 from datetime import date
-# ---------- US2: Altersgruppe eingeben ---------- 
+# ---------- US2: Altersgruppe eingeben ----------
 
 # Altersgrenzen (bis und mit diesem Alter)
 ALTER_GRATIS_BIS = 5
@@ -181,7 +181,6 @@ def berechne_optionen(fahrtkosten, preise):
 
 # US6: zeigt alle Optionen als Ranking und markiert die günstigste
 def zeige_vergleich(optionen, fahrtkosten):
-    beste_kosten = round(optionen[0][0], 2)
 
     print(f"\nKostenvergleich pro Jahr (Preise Stand {PREISSTAND})")
     print("Die Ersparnis ist im Vergleich zu Einzelbilletten ohne Abo.")
@@ -198,7 +197,7 @@ def zeige_vergleich(optionen, fahrtkosten):
             text = text + f"  CHF {-ersparnis:.2f} teurer"
 
         if pakete > 1:
-            text = text + f"  ({pakete} Pakete nötig)" 
+            text = text + f"  ({pakete} Pakete nötig)"
 
         if rang == 1:
             text = text + "  <- Beste Option"
@@ -250,17 +249,17 @@ def zeige_begründung(optionen):
     # bei kleinem Unterschied: Tipp, welche Option flexibler ist
     if differenz < GRENZE_FAST_GLEICH:
         print("Der Unterschied ist klein. Tipp:")
-        if beste_name == "GA" or zweite_name == "GA":
-            print("Mit dem GA fahren Sie unbegrenzt. Wenn Sie öfter fahren "
-                    "als geplant, lohnt sich das GA.")
+                if beste_name == "GA" or zweite_name == "GA":
+            print("Mit dem GA fährst du unbegrenzt. Wenn du öfter fährst "
+                  "als geplant, lohnt sich das GA.")
         elif "PLUS" in beste_name or "PLUS" in zweite_name:
-            print("Bei Halbtax PLUS bezahlen Sie das Guthaben im Voraus. "
-                    "Fahren Sie weniger als geplant, verfällt der Bonus.")
+            print("Bei Halbtax PLUS bezahlst du das Guthaben im Voraus. "
+                  "Fährst du weniger als geplant, verfällt der Bonus.")
             print("Das kleinere Paket oder Halbtax allein ist darum "
-                    "flexibler.")
+                  "flexibler.")
         else:
-            print("Wenn Sie öfter fahren als geplant, lohnt sich das "
-                    "Halbtax.")
+            print("Wenn du öfter fährst als geplant, lohnt sich das "
+                  "Halbtax.")
 
     for kosten, name, pakete in optionen:
         if name == "GA" and name != beste_name:
@@ -370,4 +369,3 @@ def zeige_infos(preise, gruppe):
             break
         else:
             print("Bitte 0, 1, 2, 3 oder 4 eingeben.")
-
