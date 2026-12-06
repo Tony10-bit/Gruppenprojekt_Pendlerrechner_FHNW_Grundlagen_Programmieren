@@ -1,0 +1,26 @@
+{
+  "kategorie": "25 Jahre",
+  "klasse": 2,
+  "geburtsdatum": "12.05.2001",
+  "strecken": [
+    [
+      "Aarau",
+      "Zürich HB",
+      4,
+      "w",
+      10,
+      54.0,
+      9360.0
+    ],
+    [
+      "Basel SBB",
+      "Zürich HB",
+      1,
+      "m",
+      12,
+      72.0,
+      864.0
+    ]
+  ],
+  "reisebudget": 400.0
+}
