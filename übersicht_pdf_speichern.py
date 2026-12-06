@@ -1,5 +1,5 @@
-# US5 - Übersicht im Terminal
-
+# Übersicht, PDF-Auswertung, Daten speichern/laden und beliebte Strecken
+# (US1, US3, US4, US5, US8, US9)
 from Strecke_Preis_Budget_Funktionen import (
     Strecke_erfassen,
     Auswahl_eingeben,
@@ -14,6 +14,7 @@ import os
 import json
 from datetime import date
 
+# ---------- US5: Eingabe und Übersicht ----------
 
 # Betrag schön formatieren
 def formatiere_betrag(betrag):
@@ -42,7 +43,7 @@ def erfasse_strecken_und_budget():
     return strecken, reisebudget
 
 
-# US5: zeigt die Übersicht im Terminal an
+# zeigt die Übersicht im Terminal an
 def zeige_uebersicht(strecken, reisebudget):
     print("\n========== Übersicht ==========")
 
@@ -79,7 +80,6 @@ def zeige_uebersicht(strecken, reisebudget):
 # ---------- US8: Auswertung ----------
 
 # erstellt die Auswertung als Liste von Textzeilen
-# dieselben Zeilen werden zuerst im Terminal und später im PDF verwendet
 def erstelle_auswertung(profil, strecken, reisebudget, optionen):
     zeilen = []
 
@@ -145,23 +145,22 @@ def erstelle_auswertung(profil, strecken, reisebudget, optionen):
 
     return zeilen
 
-# US8: speichert die Auswertung als PDF (braucht: python -m pip install fpdf2)
-# gibt den Speicherort zurück, oder None wenn es nicht geklappt hat
+# speichert die Auswertung als PDF im Ordner "Auswertung"
 def speichere_pdf(zeilen):
     try:
         from fpdf import FPDF
     except ImportError:
-        print("PDF nicht möglich: Bitte zuerst 'python -m pip install fpdf2' ausführen.")
+        print("PDF nicht möglich: Bitte zuerst 'py -m pip install -r requirements.txt' ausführen.")
         return None
 
-        # Ordner "auswertung" im Projektordner (gleicher Ordner wie diese Datei)
+    # Ordner "Auswertung" im Projektordner (gleicher Ordner wie diese Datei)
     projektordner = os.path.dirname(os.path.abspath(__file__))
     ordner = os.path.join(projektordner, "Auswertung")
 
     # Ordner erstellen, falls er noch nicht existiert
     os.makedirs(ordner, exist_ok=True)
 
-    # Dateiname mit Datum, z.B. auswertung/auswertung_2026-11-30.pdf
+    # Dateiname mit Datum, z.B. auswertung_2026-11-30.pdf
     dateiname = f"auswertung_{date.today()}.pdf"
     pfad = os.path.join(ordner, dateiname)
 
@@ -183,6 +182,7 @@ def speichere_pdf(zeilen):
 
     print(f"Die Auswertung wurde gespeichert unter:\n{pfad}")
     return pfad
+
 # ---------- US9: Daten speichern und laden ----------
 
 # Pfad der JSON-Datei im Projektordner
@@ -191,7 +191,7 @@ def pfad_daten():
     return os.path.join(projektordner, "gespeicherte_daten.json")
 
 
-# wandelt ein Datum in Text um, z.B. 24.09.2004 (JSON kann kein Datum speichern)
+# wandelt ein Datum in Text um (JSON kennt kein Datum)
 def datum_zu_text(datum):
     return datum.strftime("%d.%m.%Y")
 
@@ -208,7 +208,7 @@ def schreibe_daten(daten):
         json.dump(daten, f, indent=2, ensure_ascii=False)
 
 
-# US9: speichert Kategorie, Klasse, Geburtsdatum, Strecken und Reisebudget
+# speichert Kategorie, Klasse, Geburtsdatum, Strecken und Reisebudget
 def speichere_daten(kategorie, klasse, geburtsdatum, strecken, reisebudget):
     daten = {
         "kategorie": kategorie,
@@ -237,8 +237,7 @@ def lade_geburtsdatum():
         return None
 
 
-# US9: lädt die gespeicherten Daten
-# gibt None zurück, wenn keine (gültige) Datei vorhanden ist
+# lädt die gespeicherten Daten, None wenn keine Datei da ist
 def lade_daten():
     try:
         with open(pfad_daten(), encoding="utf-8") as f:
@@ -252,14 +251,14 @@ def lade_daten():
         print("Die gespeicherte Datei ist beschädigt und wird ignoriert.")
         return None
 
-# US9: löscht die gespeicherten Daten komplett
+# löscht die gespeicherten Daten komplett
 def loesche_daten():
     try:
         os.remove(pfad_daten())
     except FileNotFoundError:
         pass   # Datei gibt es schon nicht mehr -> nichts zu tun
 
-# US9: geladene Strecken anzeigen, ergänzen oder löschen
+# geladene Strecken anzeigen, ergänzen oder löschen
 def strecken_bearbeiten(strecken):
     while True:
         print("\nGespeicherte Strecken:")
@@ -327,9 +326,7 @@ def zeige_beliebte_strecken(beliebte):
     print("Preise = Normalpreis Hin- und Rückfahrt ohne Abo")
 
 
-# lässt eine beliebte Strecke wählen und fragt Häufigkeit, Zeitraum und Monate ab
-# gibt ein neues Dictionary zurück (die Liste der beliebten Strecken bleibt gleich)
-# oder None, wenn der Benutzer zurück will
+# lässt eine beliebte Strecke wählen und fragt Häufigkeit und Monate ab
 def waehle_beliebte_strecke():
     beliebte = lade_beliebte_strecken()
 
@@ -351,7 +348,7 @@ def waehle_beliebte_strecke():
     gewaehlt = beliebte[int(eingabe) - 1]
     print(f"\nGewählt: {gewaehlt['start']} - {gewaehlt['ziel']}")
 
-        # gleiche Fragen wie bei "Eigene Strecke hinzufügen"
+    # gleiche Fragen wie bei "Eigene Strecke hinzufügen"
     print("\nWie oft fährst du diese Strecke pro Woche?")
     print("Eine Hin- und Rückfahrt zählt als eine Fahrt.")
     print("Falls du nicht regelmässig pro Woche fährst, gib 0 ein.")
@@ -386,9 +383,7 @@ def waehle_beliebte_strecke():
     return auswahl
 
 
-# macht aus einer Auswahl eine normale Strecke mit dem Preis der gewählten Klasse
-# Format wie bei Strecke_erfassen(): [Start, Ziel, Häufigkeit, Zeitraum,
-#                                     Monate, Normalpreis, Kosten]
+# macht aus der Auswahl eine Strecke mit dem Preis der gewählten Klasse
 def beliebte_strecke_umwandeln(auswahl, klasse):
     if klasse == 1:
         preis = auswahl["preis_1"]
