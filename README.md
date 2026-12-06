@@ -333,7 +333,7 @@ CHF 400 Reisebudget.
 |---|---|
 | Dominique Stebler | US1, US3, US4: Strecken erfassen, Häufigkeit und Preis, Reisebudget, Eingabefunktionen (`Strecke_Preis_Budget_Funktionen.py`), Hauptmenü |
 | Anthony Anello | US2, US6, US7: Geburtsdatum und Altersgruppe, Vergleich der Optionen, Begründung und Infomenü (`altersgruppe_vergleich_begründung.py`), Preisdatei (`preise.py`) |
-| Elangeswaran Kanistan | US5, US8, US9: Übersicht, PDF-Auswertung, Daten speichern und laden, beliebte Strecken (`übersicht_pdf_speichern.py`) |
+|  Kanistan Elangeswaran | US5, US8, US9: Übersicht, PDF-Auswertung, Daten speichern und laden, beliebte Strecken (`übersicht_pdf_speichern.py`) |
  
  
 ## 📝 License
